@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -222,7 +223,7 @@
   <div id="pinModal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/70 px-4 backdrop-blur-sm">
     <div class="w-full max-w-xs rounded-2xl border border-gold/50 bg-navyLight p-6 text-center shadow-2xl">
       <h3 class="font-cinzel text-lg font-semibold text-gold">Owner Edit Mode</h3>
-      <p class="mt-1 text-xs text-ivory/70">Enter PIN to unlock text &amp; photo editing. (Default PIN: <span class="text-goldLight">2027</span>)</p>
+      <p class="mt-1 text-xs text-ivory/70">Enter PIN to unlock editing and guest link sharing.</p>
       <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN" class="mt-4 w-full rounded-xl border border-gold/40 bg-navy px-4 py-2.5 text-center text-lg tracking-widest text-ivory focus:border-gold focus:outline-none" />
       <p id="pinError" class="mt-2 hidden text-xs text-rose-400">Incorrect PIN. Please try again.</p>
       <div class="mt-4 flex gap-2">
@@ -374,7 +375,7 @@
           <span id="keepsakeCount" class="rounded-full bg-navy/20 px-2 py-0.5 text-[10px]">0</span>
         </button>
 
-        <button onclick="openInviteGenModal()" class="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-navyLight px-5 py-2.5 text-xs font-medium text-goldLight hover:bg-gold/15">
+        <button onclick="openInviteGenModal()" class="owner-only hidden inline-flex items-center gap-2 rounded-full border border-gold/50 bg-navyLight px-5 py-2.5 text-xs font-medium text-goldLight hover:bg-gold/15">
           <span>🔗</span>
           <span>Create Guest Link</span>
         </button>
@@ -646,7 +647,7 @@
           <button onclick="openWhatsAppRSVP()" class="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-lg hover:bg-emerald-500">
             <span>💬</span> WhatsApp RSVP
           </button>
-          <button onclick="openInviteGenModal()" class="inline-flex items-center gap-2 rounded-full border border-gold/60 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-gold hover:bg-gold/15">
+          <button onclick="openInviteGenModal()" class="owner-only hidden inline-flex items-center gap-2 rounded-full border border-gold/60 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-gold hover:bg-gold/15">
             <span>🔗</span> Invite a Friend
           </button>
         </div>
@@ -1426,3 +1427,4 @@
   </script>
 </body>
 </html>
+```
