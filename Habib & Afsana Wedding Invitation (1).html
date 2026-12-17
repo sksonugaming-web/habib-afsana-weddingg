@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habib Sheikh & Afsana Khatun — Wedding Invitation | 13 Jan 2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B132B',
+            navyLight: '#1C2541',
+            ivory: '#FAF7F2',
+            gold: '#D4AF37',
+            goldLight: '#F3D982',
+            tealMuted: '#1F6F78',
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            playfair: ['Playfair Display', 'serif'],
+            poppins: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #0B132B;
+      --navy-light: #1C2541;
+      --ivory: #FAF7F2;
+      --gold: #D4AF37;
+      --teal: #1F6F78;
+    }
+
+    body {
+      background-color: var(--navy);
+      color: var(--ivory);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Islamic/Geometric Royal Pattern Overlay */
+    .royal-pattern {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px),
+                        radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Gold Shimmer Text */
+    .gold-text {
+      background: linear-gradient(135deg, #F3D982 0%, #D4AF37 50%, #AA820A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Royal Arch Frame */
+    .arch-frame {
+      border-radius: 9999px 9999px 18px 18px;
+      border: 2px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 0 0 5px rgba(212, 175, 55, 0.18);
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(28, 37, 65, 0.85), rgba(11, 19, 43, 0.9));
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Ivory Luxury Card */
+    .ivory-card {
+      background: linear-gradient(180deg, #FAF7F2 0%, #F1EBE0 100%);
+      color: #0B132B;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+    }
+
+    /* Welcome Gate Transition */
+    #welcomeGate {
+      transition: opacity 0.85s ease, transform 0.85s ease, visibility 0.85s ease;
+    }
+    #welcomeGate.gate-open {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Animated Sound Wave Bars */
+    .wave-bar {
+      width: 3px;
+      height: 10px;
+      background: #D4AF37;
+      border-radius: 99px;
+      animation: wavePulse 0.9s infinite ease-in-out;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; height: 15px; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; height: 12px; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; height: 8px; }
+    .paused .wave-bar {
+      animation-play-state: paused;
+      height: 4px !important;
+    }
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.7; }
+      50% { transform: scaleY(1.25); opacity: 1; }
+    }
+
+    /* Sparkle / Confetti Particle */
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+      animation: sparkleFly 1.1s ease-out forwards;
+    }
+    @keyframes sparkleFly {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+    }
+
+    /* Owner Editable Outline */
+    body.edit-mode [data-editable] {
+      outline: 1.5px dashed rgba(212, 175, 55, 0.85);
+      outline-offset: 4px;
+      background-color: rgba(212, 175, 55, 0.08);
+      border-radius: 6px;
+      cursor: text;
+    }
+
+    /* Hide scrollbar cleanly for smooth UI */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Toast */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="royal-pattern min-h-screen antialiased selection:bg-gold selection:text-navy">
+
+  <!-- ==================== 1. TAP-TO-OPEN WELCOME GATE ==================== -->
+  <div id="welcomeGate" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-navy royal-pattern px-6 text-center">
+    <div class="w-full max-w-md rounded-3xl border border-gold/40 bg-navyLight/90 p-8 shadow-2xl backdrop-blur-md">
+      <!-- Subtle Crescent / Star SVG Emblem -->
+      <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-gold/60 bg-navy shadow-inner">
+        <svg class="h-9 w-9 text-gold" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.4 4.9L20 8l-4 3.9.9 5.5L12 14.8l-4.9 2.6.9-5.5L4 8l5.6-1.1L12 2z" opacity="0.25"/>
+          <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+        </svg>
+      </div>
+
+      <p class="font-playfair text-sm italic tracking-widest text-goldLight/90" data-i18n="bismillah">
+        Bismillah-ir-Rahman-ir-Rahim
+      </p>
+
+      <p class="mt-3 text-xs uppercase tracking-[0.25em] text-ivory/70" data-i18n="gateSubtitle">
+        Royal Wedding Invitation
+      </p>
+
+      <h1 class="mt-4 font-cinzel text-3xl font-bold tracking-wide gold-text sm:text-4xl">
+        Habib <span class="font-playfair font-normal italic">&amp;</span> Afsana
+      </h1>
+
+      <div class="my-4 flex items-center justify-center gap-3 text-gold/70">
+        <span class="h-px w-12 bg-gold/40"></span>
+        <span class="text-xs font-medium tracking-widest">13 • 01 • 2027</span>
+        <span class="h-px w-12 bg-gold/40"></span>
+      </div>
+
+      <!-- Personalized Guest Banner -->
+      <div class="mb-6 rounded-xl border border-gold/25 bg-navy/70 px-4 py-2.5">
+        <p class="text-[11px] uppercase tracking-widest text-goldLight/80" data-i18n="invitedLabel">Specially Invited</p>
+        <p id="gateGuestName" class="mt-0.5 font-playfair text-lg font-semibold text-ivory">Honored Guest & Family</p>
+      </div>
+
+      <button id="openGateBtn" onclick="openInvitationGate()" class="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-gold via-goldLight to-gold px-6 py-3.5 text-sm font-semibold uppercase tracking-widest text-navy shadow-lg transition hover:scale-[1.02] active:scale-[0.98]">
+        <svg class="h-4 w-4 transition-transform group-hover:rotate-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+        <span data-i18n="tapToOpen">Tap to Open Invitation</span>
+      </button>
+
+      <p class="mt-3 text-[11px] text-ivory/50" data-i18n="musicHint">♪ Soft wedding instrumental starts on tap</p>
+    </div>
+  </div>
+
+  <!-- ==================== FULL-SCREEN OVERLAY MENU ==================== -->
+  <div id="overlayMenu" class="fixed inset-0 z-[90] hidden flex-col items-center justify-center bg-navy/95 px-6 backdrop-blur-lg">
+    <button onclick="toggleMenu()" aria-label="Close Menu" class="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 text-gold hover:bg-gold hover:text-navy">
+      ✕
+    </button>
+    <p class="mb-2 font-cinzel text-xs uppercase tracking-[0.3em] text-gold/80">H &amp; A • 2027</p>
+    <nav class="flex w-full max-w-sm flex-col gap-2 text-center font-playfair text-xl">
+      <a href="#home" onclick="navJump('home')" class="rounded-xl py-2 hover:bg-gold/15 hover:text-gold" data-i18n="navHome">Home</a>
+      <a href="#story" onclick="navJump('story')" class="rounded-xl py-2 hover:bg-gold/15 hover:text-gold" data-i18n="navStory">Our Story</a>
+      <a href="#profiles" onclick="navJump('profiles')" class="rounded-xl py-2 hover:bg-gold/15 hover:text-gold" data-i18n="navProfiles">Couple Profiles</a>
+      <a href="#events" onclick="navJump('events')" class="rounded-xl py-2 hover:bg-gold/15 hover:text-gold" data-i18n="navEvents">Events & Calendar</a>
+      <a href="#gallery" onclick="navJump('gallery')" class="rounded-xl py-2 hover:bg-gold/15 hover:text-gold" data-i18n="navGallery">Gallery</a>
+      <a href="#guestbook" onclick="navJump('guestbook')" class="rounded-xl py-2 hover:bg-gold/15 hover:text-gold" data-i18n="navGuestbook">Guestbook / Dua Wall</a>
+      <a href="#songs" onclick="navJump('songs')" class="rounded-xl py-2 hover:bg-gold/15 hover:text-gold" data-i18n="navSongs">Song Requests</a>
+      <a href="#quiz" onclick="navJump('quiz')" class="rounded-xl py-2 hover:bg-gold/15 hover:text-gold" data-i18n="navQuiz">Couple Quiz Game</a>
+      <a href="#travel" onclick="navJump('travel')" class="rounded-xl py-2 hover:bg-gold/15 hover:text-gold" data-i18n="navTravel">Travel Guide</a>
+      <a href="#salami" onclick="navJump('salami')" class="rounded-xl py-2 hover:bg-gold/15 hover:text-gold" data-i18n="navSalami">Salami / UPI</a>
+      <a href="#rsvp" onclick="navJump('rsvp')" class="rounded-xl py-2 hover:bg-gold/15 hover:text-gold" data-i18n="navWishes">Send Wishes & RSVP</a>
+    </nav>
+  </div>
+
+  <!-- ==================== OWNER EDIT PIN MODAL ==================== -->
+  <div id="pinModal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/70 px-4 backdrop-blur-sm">
+    <div class="w-full max-w-xs rounded-2xl border border-gold/50 bg-navyLight p-6 text-center shadow-2xl">
+      <h3 class="font-cinzel text-lg font-semibold text-gold">Owner Edit Mode</h3>
+      <p class="mt-1 text-xs text-ivory/70">Enter PIN to unlock text &amp; photo editing. (Default PIN: <span class="text-goldLight">2027</span>)</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN" class="mt-4 w-full rounded-xl border border-gold/40 bg-navy px-4 py-2.5 text-center text-lg tracking-widest text-ivory focus:border-gold focus:outline-none" />
+      <p id="pinError" class="mt-2 hidden text-xs text-rose-400">Incorrect PIN. Please try again.</p>
+      <div class="mt-4 flex gap-2">
+        <button onclick="closePinModal()" class="flex-1 rounded-xl border border-ivory/25 py-2 text-xs text-ivory/80 hover:bg-ivory/10">Cancel</button>
+        <button onclick="verifyPin()" class="flex-1 rounded-xl bg-gold py-2 text-xs font-semibold text-navy hover:bg-goldLight">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== WHATSAPP GUEST LINK GENERATOR MODAL ==================== -->
+  <div id="inviteGenModal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/75 px-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-gold/50 bg-navyLight p-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-cinzel text-lg font-semibold text-gold">WhatsApp Invite Generator</h3>
+        <button onclick="closeInviteGenModal()" class="text-ivory/60 hover:text-gold">✕</button>
+      </div>
+      <p class="mt-1 text-xs text-ivory/70">Enter a guest's name to create a personalized link with <code class="text-goldLight">?to=GuestName</code>.</p>
+      <input id="genGuestName" type="text" placeholder="e.g., Rahul Sharma & Family" oninput="updateGeneratedLink()" class="mt-4 w-full rounded-xl border border-gold/40 bg-navy px-4 py-2.5 text-sm text-ivory focus:border-gold focus:outline-none" />
+      <div class="mt-3 rounded-xl border border-ivory/15 bg-navy/80 p-3">
+        <p class="text-[10px] uppercase tracking-wider text-goldLight/80">Generated Link</p>
+        <p id="genLinkOutput" class="mt-1 break-all text-xs text-ivory/85"></p>
+      </div>
+      <div class="mt-4 flex gap-2">
+        <button onclick="copyGeneratedLink()" class="flex-1 rounded-xl border border-gold/60 py-2.5 text-xs font-semibold text-gold hover:bg-gold/15">Copy Link</button>
+        <button onclick="shareGeneratedWhatsApp()" class="flex-1 rounded-xl bg-emerald-600 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500">Share on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GALLERY LIGHTBOX ==================== -->
+  <div id="lightbox" class="fixed inset-0 z-[120] hidden flex-col items-center justify-center bg-black/95 p-4">
+    <button onclick="closeLightbox()" class="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-gold/50 text-gold hover:bg-gold hover:text-navy">✕</button>
+    <img id="lightboxImg" src="" alt="Gallery photo" class="max-h-[75vh] max-w-full rounded-2xl border border-gold/40 object-contain shadow-2xl" />
+    <p id="lightboxCaption" class="mt-3 font-playfair text-sm text-goldLight"></p>
+    <div class="mt-4 flex gap-4">
+      <button onclick="stepLightbox(-1)" class="rounded-full border border-gold/50 px-5 py-1.5 text-xs text-gold hover:bg-gold hover:text-navy">← Prev</button>
+      <button onclick="stepLightbox(1)" class="rounded-full border border-gold/50 px-5 py-1.5 text-xs text-gold hover:bg-gold hover:text-navy">Next →</button>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 border-b border-gold/25 bg-navy/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+      <a href="#home" onclick="closeProfile(); return true;" class="flex items-center gap-2">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full border border-gold/60 bg-navyLight font-cinzel text-xs font-bold text-gold">H&amp;A</span>
+        <span class="hidden font-cinzel text-sm tracking-widest text-ivory sm:inline">Habib &amp; Afsana</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <!-- Bilingual Toggle -->
+        <button id="langToggle" onclick="toggleLanguage()" class="rounded-full border border-gold/40 bg-navyLight px-3 py-1 text-[11px] font-medium text-gold hover:bg-gold/15">
+          EN / हिं
+        </button>
+
+        <!-- Owner Edit / Lock Button -->
+        <button id="editLockBtn" onclick="handleEditLockClick()" title="Owner Edit / Lock Mode" class="flex items-center gap-1 rounded-full border border-gold/40 bg-navyLight px-2.5 py-1 text-[11px] text-ivory/80 hover:border-gold hover:text-gold">
+          <span id="editLockIcon">🔒</span>
+          <span id="editLockText" class="hidden sm:inline">Edit</span>
+        </button>
+
+        <!-- Music Quick Toggle -->
+        <button onclick="toggleMusic()" aria-label="Toggle Music" class="flex h-8 w-8 items-center justify-center rounded-full border border-gold/40 bg-navyLight text-xs text-gold hover:bg-gold/15">
+          ♪
+        </button>
+
+        <!-- Menu Button -->
+        <button onclick="toggleMenu()" aria-label="Open Menu" class="flex h-8 w-8 flex-col items-center justify-center gap-1 rounded-full border border-gold/50 bg-navyLight hover:bg-gold/15">
+          <span class="h-0.5 w-4 bg-gold"></span>
+          <span class="h-0.5 w-4 bg-gold"></span>
+          <span class="h-0.5 w-3 bg-gold"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Owner Edit Banner (visible only when unlocked) -->
+    <div id="editModeBanner" class="hidden border-t border-gold/40 bg-gold/15 px-4 py-1.5 text-center text-[11px] text-goldLight">
+      ✏️ <strong>Edit Mode Active:</strong> Tap highlighted text to edit or use upload buttons for photos, QR &amp; custom MP3. Changes auto-save locally.
+      <button onclick="lockOwnerMode()" class="ml-2 rounded-full bg-gold px-2.5 py-0.5 text-[10px] font-bold text-navy">Save &amp; Lock</button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN INVITATION CONTAINER ==================== -->
+  <main id="mainInvitation" class="mx-auto max-w-5xl px-4 pb-28 pt-6">
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative overflow-hidden rounded-3xl border border-gold/35 bg-gradient-to-b from-navyLight/90 via-navy to-navy p-6 text-center shadow-2xl sm:p-10">
+      <div class="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-tealMuted/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-gold/15 blur-3xl"></div>
+
+      <p class="font-playfair text-xs italic tracking-[0.25em] text-goldLight" data-i18n="heroBlessing">
+        With the blessings of Almighty &amp; our families
+      </p>
+
+      <!-- Personalized Guest Pill -->
+      <div class="mx-auto mt-4 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-navy/70 px-4 py-1 text-xs text-ivory/90">
+        <span data-i18n="dear">Dear</span>
+        <span id="heroGuestName" class="font-semibold text-goldLight">Honored Guest & Family</span>
+      </div>
+
+      <h1 class="mt-5 font-cinzel text-4xl font-bold leading-tight gold-text sm:text-6xl" data-editable="coupleTitle">
+        Habib Sheikh
+        <span class="my-1 block font-playfair text-2xl font-normal italic text-ivory/90 sm:inline sm:px-3">&amp;</span>
+        Afsana Khatun
+      </h1>
+
+      <p class="mt-3 text-xs uppercase tracking-[0.3em] text-tealMuted" data-i18n="areGettingMarried">
+        are tying the knot
+      </p>
+
+      <!-- Date & Venue Strip -->
+      <div class="mx-auto mt-6 flex max-w-md flex-wrap items-center justify-center gap-3 rounded-2xl border border-gold/30 bg-navy/75 px-4 py-3 text-xs sm:text-sm">
+        <span class="flex items-center gap-1.5 font-medium text-goldLight" data-editable="weddingDateText">
+          📅 13 January 2027
+        </span>
+        <span class="hidden text-gold/40 sm:inline">|</span>
+        <span class="flex items-center gap-1.5 text-ivory/90" data-editable="weddingVenueText">
+          📍 Bishanpur, Bihar
+        </span>
+      </div>
+
+      <!-- LIVE COUNTDOWN TIMER -->
+      <div class="mx-auto mt-7 max-w-lg">
+        <p class="mb-3 text-[11px] uppercase tracking-[0.25em] text-ivory/65" data-i18n="countdownTitle">Counting Down to Nikah</p>
+        <div class="grid grid-cols-4 gap-2 sm:gap-3">
+          <div class="glass-card rounded-2xl p-3">
+            <div id="cdDays" class="font-cinzel text-2xl font-bold text-gold sm:text-3xl">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-ivory/70">Days</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3">
+            <div id="cdHours" class="font-cinzel text-2xl font-bold text-gold sm:text-3xl">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-ivory/70">Hours</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3">
+            <div id="cdMinutes" class="font-cinzel text-2xl font-bold text-gold sm:text-3xl">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-ivory/70">Mins</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3">
+            <div id="cdSeconds" class="font-cinzel text-2xl font-bold text-gold sm:text-3xl">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-ivory/70">Secs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WELCOME KEEPSAKE SEAL & ACTION BUTTONS -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <button id="keepsakeBtn" onclick="triggerKeepsakeSeal(event)" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold via-goldLight to-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-navy shadow-lg transition hover:scale-105 active:scale-95">
+          <span>✨</span>
+          <span data-i18n="keepsakeSeal">Tap Keepsake Seal</span>
+          <span id="keepsakeCount" class="rounded-full bg-navy/20 px-2 py-0.5 text-[10px]">0</span>
+        </button>
+
+        <button onclick="openInviteGenModal()" class="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-navyLight px-5 py-2.5 text-xs font-medium text-goldLight hover:bg-gold/15">
+          <span>🔗</span>
+          <span>Create Guest Link</span>
+        </button>
+
+        <a href="#rsvp" class="inline-flex items-center gap-2 rounded-full border border-tealMuted bg-tealMuted/25 px-5 py-2.5 text-xs font-medium text-ivory hover:bg-tealMuted/45">
+          <span>💌</span>
+          <span data-i18n="rsvpNow">RSVP &amp; Wishes</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- COUPLE PROFILES SECTION (DIRECT FULL-PAGE TOGGLE) -->
+    <section id="profiles" class="mt-14">
+      <div class="text-center">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-gold/80" data-i18n="meetCouple">Meet the Couple</p>
+        <h2 class="mt-1 font-cinzel text-2xl font-bold gold-text sm:text-3xl" data-i18n="brideAndGroom">The Groom &amp; The Bride</h2>
+        <p class="mt-1 text-xs text-ivory/65">Tap either portrait to open their dedicated full-page profile</p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <!-- Groom Card -->
+        <div class="glass-card flex flex-col items-center rounded-3xl p-6 text-center transition hover:border-gold/65">
+          <div class="arch-frame h-56 w-44 overflow-hidden bg-navy">
+            <img id="cardHabibImg" src="https://placehold.co/400x520/1C2541/D4AF37?text=Habib+Sheikh" alt="Habib Sheikh" class="h-full w-full object-cover" />
+          </div>
+          <h3 class="mt-4 font-cinzel text-xl font-bold text-goldLight" data-editable="habibName">Habib Sheikh</h3>
+          <p class="text-xs font-medium text-tealMuted" data-editable="habibRole">Unisex Hairstylist</p>
+          <p class="mt-2 line-clamp-2 text-xs text-ivory/75" data-editable="habibShort">Creative, kind-hearted, and dedicated to his craft and family in Bishanpur, Bihar.</p>
+          <button type="button" onclick="openProfile('habib')" class="mt-4 rounded-full bg-gold px-6 py-2 text-xs font-semibold uppercase tracking-wider text-navy shadow hover:bg-goldLight">
+            View Full Profile →
+          </button>
+        </div>
+
+        <!-- Bride Card -->
+        <div class="glass-card flex flex-col items-center rounded-3xl p-6 text-center transition hover:border-gold/65">
+          <div class="arch-frame h-56 w-44 overflow-hidden bg-navy">
+            <img id="cardAfsanaImg" src="https://placehold.co/400x520/1C2541/D4AF37?text=Afsana+Khatun" alt="Afsana Khatun" class="h-full w-full object-cover" />
+          </div>
+          <h3 class="mt-4 font-cinzel text-xl font-bold text-goldLight" data-editable="afsanaName">Afsana Khatun</h3>
+          <p class="text-xs font-medium text-tealMuted" data-editable="afsanaRole">Homemaker</p>
+          <p class="mt-2 line-clamp-2 text-xs text-ivory/75" data-editable="afsanaShort">Graceful, warm, and the heart of every family gathering with love and care.</p>
+          <button type="button" onclick="openProfile('afsana')" class="mt-4 rounded-full bg-gold px-6 py-2 text-xs font-semibold uppercase tracking-wider text-navy shadow hover:bg-goldLight">
+            View Full Profile →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR STORY TIMELINE -->
+    <section id="story" class="mt-16">
+      <div class="text-center">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-gold/80">Journey of Love</p>
+        <h2 class="mt-1 font-cinzel text-2xl font-bold gold-text sm:text-3xl" data-i18n="ourStoryTitle">Our Story</h2>
+      </div>
+
+      <div class="relative mx-auto mt-8 max-w-2xl space-y-5 border-l border-gold/40 pl-6">
+        <div class="glass-card relative rounded-2xl p-4">
+          <span class="absolute -left-[31px] top-5 h-3.5 w-3.5 rounded-full border-2 border-navy bg-gold"></span>
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-gold">Chapter I • Families Meet</p>
+          <h3 class="mt-1 font-playfair text-lg font-semibold text-ivory" data-editable="story1Title">A Blessed Introduction</h3>
+          <p class="mt-1 text-xs text-ivory/75" data-editable="story1Text">With the prayers and guidance of elders, our families connected and saw a beautiful harmony of values and warmth.</p>
+        </div>
+
+        <div class="glass-card relative rounded-2xl p-4">
+          <span class="absolute -left-[31px] top-5 h-3.5 w-3.5 rounded-full border-2 border-navy bg-gold"></span>
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-gold">Chapter II • First Conversation</p>
+          <h3 class="mt-1 font-playfair text-lg font-semibold text-ivory" data-editable="story2Title">Smiles &amp; Shared Dreams</h3>
+          <p class="mt-1 text-xs text-ivory/75" data-editable="story2Text">A simple conversation turned into effortless comfort, mutual respect, and a promise to walk hand in hand.</p>
+        </div>
+
+        <div class="glass-card relative rounded-2xl p-4">
+          <span class="absolute -left-[31px] top-5 h-3.5 w-3.5 rounded-full border-2 border-navy bg-gold"></span>
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-gold">Chapter III • Forever Begins</p>
+          <h3 class="mt-1 font-playfair text-lg font-semibold text-ivory" data-editable="story3Title">13 January 2027 — Nikah Day</h3>
+          <p class="mt-1 text-xs text-ivory/75" data-editable="story3Text">Now we joyfully invite you to Bishanpur, Bihar to shower your duas and celebrate our new beginning together.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS TIMELINE & .ICS EXPORT -->
+    <section id="events" class="mt-16">
+      <div class="text-center">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-gold/80">Celebrations</p>
+        <h2 class="mt-1 font-cinzel text-2xl font-bold gold-text sm:text-3xl" data-i18n="eventsTitle">Wedding Events</h2>
+        <button onclick="downloadICS()" class="mt-3 inline-flex items-center gap-2 rounded-full border border-gold/60 bg-navyLight px-5 py-2 text-xs font-semibold text-gold hover:bg-gold hover:text-navy">
+          📅 Add to Calendar (.ics)
+        </button>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div class="ivory-card rounded-3xl p-5 text-center shadow-xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-tealMuted">12 Jan 2027</p>
+          <h3 class="mt-1 font-cinzel text-xl font-bold text-navy" data-editable="ev1Name">Haldi &amp; Mehndi</h3>
+          <p class="mt-2 text-xs text-navy/80" data-editable="ev1Time">Evening • 6:00 PM onwards</p>
+          <p class="mt-1 text-xs font-medium text-navy/70" data-editable="ev1Venue">Bishanpur, Bihar</p>
+        </div>
+
+        <div class="ivory-card rounded-3xl border-2 border-gold p-5 text-center shadow-2xl sm:-translate-y-2">
+          <span class="rounded-full bg-navy px-3 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-gold">Main Ceremony</span>
+          <p class="mt-2 text-xs font-bold uppercase tracking-widest text-tealMuted">13 Jan 2027</p>
+          <h3 class="mt-1 font-cinzel text-2xl font-bold text-navy" data-editable="ev2Name">Nikah Ceremony</h3>
+          <p class="mt-2 text-xs text-navy/80" data-editable="ev2Time">Afternoon • 1:30 PM onwards</p>
+          <p class="mt-1 text-xs font-medium text-navy/70" data-editable="ev2Venue">Bishanpur, Bihar</p>
+        </div>
+
+        <div class="ivory-card rounded-3xl p-5 text-center shadow-xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-tealMuted">14 Jan 2027</p>
+          <h3 class="mt-1 font-cinzel text-xl font-bold text-navy" data-editable="ev3Name">Walima / Reception</h3>
+          <p class="mt-2 text-xs text-navy/80" data-editable="ev3Time">Evening • 7:00 PM onwards</p>
+          <p class="mt-1 text-xs font-medium text-navy/70" data-editable="ev3Venue">Bishanpur, Bihar</p>
+        </div>
+      </div>
+
+      <!-- EVENT REMINDER BOX -->
+      <div class="glass-card mx-auto mt-8 max-w-xl rounded-2xl p-5 text-center">
+        <h3 class="font-playfair text-base font-semibold text-goldLight">Get an Event Reminder</h3>
+        <p class="mt-1 text-xs text-ivory/70">Leave your email so you never miss the celebration dates.</p>
+        <form onsubmit="submitReminder(event)" class="mt-4 flex flex-col gap-2 sm:flex-row">
+          <input id="reminderEmail" type="email" required placeholder="yourname@email.com" class="flex-1 rounded-full border border-gold/40 bg-navy px-4 py-2.5 text-xs text-ivory focus:border-gold focus:outline-none" />
+          <button type="submit" class="rounded-full bg-gold px-6 py-2.5 text-xs font-semibold text-navy hover:bg-goldLight">Remind Me</button>
+        </form>
+        <p id="reminderConfirm" class="mt-2 hidden text-xs text-emerald-400">✓ Reminder saved! We look forward to celebrating with you.</p>
+      </div>
+    </section>
+
+    <!-- PHOTO GALLERY WITH LIGHTBOX -->
+    <section id="gallery" class="mt-16">
+      <div class="text-center">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-gold/80">Cherished Moments</p>
+        <h2 class="mt-1 font-cinzel text-2xl font-bold gold-text sm:text-3xl" data-i18n="galleryTitle">Photo Gallery</h2>
+      </div>
+
+      <div id="galleryGrid" class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Owner Upload Control for Gallery -->
+      <div class="owner-only mt-4 hidden text-center">
+        <label class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-gold bg-gold/15 px-4 py-2 text-xs font-semibold text-gold hover:bg-gold hover:text-navy">
+          <span>+ Upload Gallery Photo</span>
+          <input type="file" accept="image/*" class="hidden" onchange="uploadGalleryPhoto(event)" />
+        </label>
+      </div>
+    </section>
+
+    <!-- GUESTBOOK / DUA WALL -->
+    <section id="guestbook" class="mt-16">
+      <div class="text-center">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-gold/80">Blessings &amp; Prayers</p>
+        <h2 class="mt-1 font-cinzel text-2xl font-bold gold-text sm:text-3xl" data-i18n="guestbookTitle">Guestbook &amp; Dua Wall</h2>
+      </div>
+
+      <div class="glass-card mx-auto mt-6 max-w-2xl rounded-3xl p-6">
+        <form onsubmit="addGuestbookEntry(event)" class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <input id="gbName" type="text" required placeholder="Your Name" class="rounded-xl border border-gold/35 bg-navy px-4 py-2.5 text-xs text-ivory focus:border-gold focus:outline-none" />
+          <input id="gbRelation" type="text" placeholder="Relation (e.g., Friend, Cousin)" class="rounded-xl border border-gold/35 bg-navy px-4 py-2.5 text-xs text-ivory focus:border-gold focus:outline-none" />
+          <textarea id="gbMessage" rows="3" required placeholder="Write your dua or wedding wish for Habib & Afsana..." class="sm:col-span-2 rounded-xl border border-gold/35 bg-navy px-4 py-2.5 text-xs text-ivory focus:border-gold focus:outline-none"></textarea>
+          <button type="submit" class="sm:col-span-2 rounded-full bg-gold py-2.5 text-xs font-semibold uppercase tracking-wider text-navy hover:bg-goldLight">Post Blessing ✨</button>
+        </form>
+      </div>
+
+      <div id="guestbookList" class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SONG REQUESTS -->
+    <section id="songs" class="mt-16">
+      <div class="text-center">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-gold/80">Celebration Playlist</p>
+        <h2 class="mt-1 font-cinzel text-2xl font-bold gold-text sm:text-3xl" data-i18n="songsTitle">Song Requests</h2>
+      </div>
+
+      <div class="glass-card mx-auto mt-6 max-w-2xl rounded-3xl p-6">
+        <form onsubmit="addSongRequest(event)" class="flex flex-col gap-3 sm:flex-row">
+          <input id="songTitle" type="text" required placeholder="Song Name" class="flex-1 rounded-xl border border-gold/35 bg-navy px-4 py-2.5 text-xs text-ivory focus:border-gold focus:outline-none" />
+          <input id="songBy" type="text" placeholder="Your Name" class="sm:w-40 rounded-xl border border-gold/35 bg-navy px-4 py-2.5 text-xs text-ivory focus:border-gold focus:outline-none" />
+          <button type="submit" class="rounded-full bg-tealMuted px-6 py-2.5 text-xs font-semibold text-white hover:bg-tealMuted/80">Add Song ♪</button>
+        </form>
+        <ul id="songList" class="mt-5 space-y-2 text-xs">
+          <!-- Populated by JS -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE COUPLE QUIZ GAME -->
+    <section id="quiz" class="mt-16">
+      <div class="text-center">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-gold/80">Fun Activity</p>
+        <h2 class="mt-1 font-cinzel text-2xl font-bold gold-text sm:text-3xl" data-i18n="quizTitle">Couple Quiz Game</h2>
+      </div>
+
+      <div id="quizCard" class="glass-card mx-auto mt-6 max-w-xl rounded-3xl p-6 text-center">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- TRAVEL GUIDE & GOOGLE MAPS -->
+    <section id="travel" class="mt-16">
+      <div class="text-center">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-gold/80">Directions</p>
+        <h2 class="mt-1 font-cinzel text-2xl font-bold gold-text sm:text-3xl" data-i18n="travelTitle">Travel Guide — Bishanpur, Bihar</h2>
+      </div>
+
+      <div class="glass-card mt-6 grid grid-cols-1 gap-4 rounded-3xl p-6 sm:grid-cols-3">
+        <div class="rounded-2xl border border-gold/20 bg-navy/60 p-4">
+          <p class="text-lg">🚗</p>
+          <h3 class="mt-1 font-semibold text-goldLight text-sm">By Road</h3>
+          <p class="mt-1 text-xs text-ivory/75">Well-connected via state &amp; national highways to Bishanpur, Bihar. Private taxis and buses available.</p>
+        </div>
+        <div class="rounded-2xl border border-gold/20 bg-navy/60 p-4">
+          <p class="text-lg">🚆</p>
+          <h3 class="mt-1 font-semibold text-goldLight text-sm">By Train</h3>
+          <p class="mt-1 text-xs text-ivory/75">Reach the nearest major railway junction and take a local cab/auto straight to Bishanpur.</p>
+        </div>
+        <div class="rounded-2xl border border-gold/20 bg-navy/60 p-4">
+          <p class="text-lg">📍</p>
+          <h3 class="mt-1 font-semibold text-goldLight text-sm">Live Map</h3>
+          <p class="mt-1 text-xs text-ivory/75">Tap below to open exact driving directions in Google Maps.</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Bishanpur,+Bihar" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 rounded-full bg-gold px-4 py-1.5 text-[11px] font-semibold text-navy hover:bg-goldLight">
+            Open Google Maps ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SALAMI / UPI SECTION -->
+    <section id="salami" class="mt-16">
+      <div class="text-center">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-gold/80">Your Duas Are Our Greatest Gift</p>
+        <h2 class="mt-1 font-cinzel text-2xl font-bold gold-text sm:text-3xl" data-i18n="salamiTitle">Salami &amp; UPI Blessing</h2>
+      </div>
+
+      <div class="ivory-card mx-auto mt-6 max-w-md rounded-3xl p-6 text-center shadow-2xl">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-tealMuted">Account Holder</p>
+        <p class="mt-0.5 font-cinzel text-lg font-bold text-navy" data-editable="upiHolder">MR HABIBULLA SK</p>
+
+        <div class="mt-4 flex items-center justify-between gap-2 rounded-2xl border border-gold/60 bg-white px-4 py-3">
+          <div class="text-left">
+            <p class="text-[10px] uppercase tracking-wider text-navy/60">UPI ID</p>
+            <p id="upiIdText" class="text-sm font-semibold text-navy" data-editable="upiId">6289978562@slc</p>
+          </div>
+          <button onclick="copyUPI()" class="rounded-full bg-navy px-4 py-1.5 text-xs font-semibold text-gold hover:bg-navyLight">Copy</button>
+        </div>
+
+        <!-- QR Code Area -->
+        <div class="mt-5 flex flex-col items-center">
+          <div class="h-44 w-44 overflow-hidden rounded-2xl border-2 border-gold/60 bg-white p-2 shadow-inner">
+            <img id="qrImage" src="https://placehold.co/300x300/FFFFFF/0B132B?text=Upload+UPI+QR+in+Edit+Mode" alt="UPI QR Code" class="h-full w-full object-contain" />
+          </div>
+          <label class="owner-only mt-3 hidden cursor-pointer rounded-full bg-navy px-4 py-1.5 text-xs font-semibold text-gold hover:bg-navyLight">
+            Upload QR Code
+            <input type="file" accept="image/*" class="hidden" onchange="uploadQRImage(event)" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEND WISHES & WHATSAPP RSVP -->
+    <section id="rsvp" class="mt-16 text-center">
+      <div class="glass-card mx-auto max-w-2xl rounded-3xl p-8">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-gold/80">We Can't Wait to See You</p>
+        <h2 class="mt-1 font-cinzel text-2xl font-bold gold-text sm:text-3xl" data-i18n="rsvpTitle">Confirm Your Attendance</h2>
+        <p class="mx-auto mt-2 max-w-md text-xs text-ivory/80">
+          Your presence and duas will make our special day in Bishanpur, Bihar truly unforgettable.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button onclick="openWhatsAppRSVP()" class="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-lg hover:bg-emerald-500">
+            <span>💬</span> WhatsApp RSVP
+          </button>
+          <button onclick="openInviteGenModal()" class="inline-flex items-center gap-2 rounded-full border border-gold/60 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-gold hover:bg-gold/15">
+            <span>🔗</span> Invite a Friend
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-16 border-t border-gold/20 pt-6 text-center text-xs text-ivory/50">
+      <p class="font-cinzel text-gold/80">Habib Sheikh &amp; Afsana Khatun</p>
+      <p class="mt-1">13 January 2027 • Bishanpur, Bihar</p>
+      <p class="mt-1 text-[10px]">Crafted with love &amp; duas</p>
+    </footer>
+  </main>
+
+  <!-- ==================== 8. SEPARATE FULL-PAGE PROFILE: HABIB ==================== -->
+  <div id="profile-habib" class="hidden min-h-screen bg-navy royal-pattern px-4 pb-24 pt-6">
+    <div class="mx-auto max-w-3xl">
+      <button type="button" onclick="closeProfile()" class="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/60 bg-navyLight px-5 py-2 text-xs font-semibold text-gold hover:bg-gold hover:text-navy">
+        ← Back to Invitation
+      </button>
+
+      <div class="glass-card rounded-3xl p-6 text-center sm:p-10">
+        <div class="arch-frame mx-auto h-64 w-52 overflow-hidden bg-navy">
+          <img id="profileHabibImg" src="https://placehold.co/400x520/1C2541/D4AF37?text=Habib+Sheikh" alt="Habib Sheikh" class="h-full w-full object-cover" />
+        </div>
+
+        <label class="owner-only mt-3 hidden cursor-pointer rounded-full border border-gold bg-gold/15 px-4 py-1.5 text-xs font-semibold text-gold">
+          Upload Habib's Photo
+          <input type="file" accept="image/*" class="hidden" onchange="uploadProfilePhoto(event, 'habib')" />
+        </label>
+
+        <p class="mt-5 text-[11px] uppercase tracking-[0.3em] text-gold">The Groom</p>
+        <h2 class="mt-1 font-cinzel text-3xl font-bold gold-text" data-editable="habibFullName">Habib Sheikh</h2>
+        <p class="mt-1 text-sm font-medium text-tealMuted" data-editable="habibFullRole">Unisex Hairstylist</p>
+
+        <div class="mt-6 grid grid-cols-1 gap-4 text-left sm:grid-cols-2">
+          <div class="rounded-2xl border border-gold/25 bg-navy/60 p-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-gold">About</h3>
+            <p class="mt-1 text-xs leading-relaxed text-ivory/80" data-editable="habibBio">
+              Habib is a passionate and creative Unisex Hairstylist known for his warm smile, artistic eye, and deep devotion to his family. He believes in kindness, hard work, and bringing confidence to everyone he meets.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-gold/25 bg-navy/60 p-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-gold">Quick Facts</h3>
+            <ul class="mt-1 space-y-1 text-xs text-ivory/80">
+              <li><strong class="text-goldLight">Profession:</strong> Unisex Hairstylist</li>
+              <li><strong class="text-goldLight">Hometown:</strong> Bishanpur, Bihar</li>
+              <li><strong class="text-goldLight">Wedding Date:</strong> 13 January 2027</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. SEPARATE FULL-PAGE PROFILE: AFSANA ==================== -->
+  <div id="profile-afsana" class="hidden min-h-screen bg-navy royal-pattern px-4 pb-24 pt-6">
+    <div class="mx-auto max-w-3xl">
+      <button type="button" onclick="closeProfile()" class="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/60 bg-navyLight px-5 py-2 text-xs font-semibold text-gold hover:bg-gold hover:text-navy">
+        ← Back to Invitation
+      </button>
+
+      <div class="glass-card rounded-3xl p-6 text-center sm:p-10">
+        <div class="arch-frame mx-auto h-64 w-52 overflow-hidden bg-navy">
+          <img id="profileAfsanaImg" src="https://placehold.co/400x520/1C2541/D4AF37?text=Afsana+Khatun" alt="Afsana Khatun" class="h-full w-full object-cover" />
+        </div>
+
+        <label class="owner-only mt-3 hidden cursor-pointer rounded-full border border-gold bg-gold/15 px-4 py-1.5 text-xs font-semibold text-gold">
+          Upload Afsana's Photo
+          <input type="file" accept="image/*" class="hidden" onchange="uploadProfilePhoto(event, 'afsana')" />
+        </label>
+
+        <p class="mt-5 text-[11px] uppercase tracking-[0.3em] text-gold">The Bride</p>
+        <h2 class="mt-1 font-cinzel text-3xl font-bold gold-text" data-editable="afsanaFullName">Afsana Khatun</h2>
+        <p class="mt-1 text-sm font-medium text-tealMuted" data-editable="afsanaFullRole">Homemaker</p>
+
+        <div class="mt-6 grid grid-cols-1 gap-4 text-left sm:grid-cols-2">
+          <div class="rounded-2xl border border-gold/25 bg-navy/60 p-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-gold">About</h3>
+            <p class="mt-1 text-xs leading-relaxed text-ivory/80" data-editable="afsanaBio">
+              Afsana is graceful, compassionate, and deeply rooted in family values. As a dedicated homemaker, she fills every moment with warmth, hospitality, and effortless elegance.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-gold/25 bg-navy/60 p-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-gold">Quick Facts</h3>
+            <ul class="mt-1 space-y-1 text-xs text-ivory/80">
+              <li><strong class="text-goldLight">Role:</strong> Homemaker</li>
+              <li><strong class="text-goldLight">Wedding Venue:</strong> Bishanpur, Bihar</li>
+              <li><strong class="text-goldLight">Wedding Date:</strong> 13 January 2027</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 19. FLOATING SHAADI MUSIC PLAYER ==================== -->
+  <div class="fixed bottom-4 left-4 z-40 flex items-center gap-2">
+    <button id="musicFloatBtn" onclick="toggleMusic()" class="paused flex h-12 items-center gap-2 rounded-full border border-gold/60 bg-navyLight/95 px-4 shadow-2xl backdrop-blur-md hover:border-gold">
+      <div class="flex h-4 items-end gap-0.5">
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+      </div>
+      <span id="musicFloatLabel" class="text-[11px] font-semibold text-gold">Play</span>
+    </button>
+
+    <label class="owner-only hidden cursor-pointer rounded-full border border-gold bg-navyLight px-3 py-2 text-[10px] font-semibold text-goldLight shadow-xl">
+      Upload MP3
+      <input type="file" accept="audio/*" class="hidden" onchange="uploadCustomMusic(event)" />
+    </label>
+  </div>
+  <audio id="customAudio" loop class="hidden"></audio>
+
+  <!-- ==================== 20. FLOATING WEDDING ASSISTANT CHATBOT ==================== -->
+  <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end">
+    <div id="chatWindow" class="mb-3 hidden w-80 max-w-[90vw] flex-col overflow-hidden rounded-3xl border border-gold/50 bg-navyLight shadow-2xl">
+      <div class="flex items-center justify-between border-b border-gold/25 bg-navy px-4 py-3">
+        <div>
+          <p class="font-cinzel text-xs font-bold text-gold">Shaadi Assistant</p>
+          <p class="text-[10px] text-ivory/60">Ask me anything in English / Hinglish</p>
+        </div>
+        <button onclick="toggleChat()" class="text-ivory/60 hover:text-gold">✕</button>
+      </div>
+      <div id="chatMessages" class="no-scrollbar flex max-h-60 flex-col gap-2 overflow-y-auto p-3 text-xs">
+        <div class="self-start rounded-2xl rounded-tl-none bg-navy px-3 py-2 text-ivory/90">
+          Assalamu Alaikum! 🙏 Habib &amp; Afsana ki shaadi mein aapka swagat hai. Niche diye buttons se poochna shuru karein!
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-1.5 border-t border-gold/20 bg-navy/60 p-2.5">
+        <button onclick="botReply('date')" class="rounded-full border border-gold/40 bg-navyLight px-2.5 py-1 text-[10px] text-goldLight hover:bg-gold hover:text-navy">Date</button>
+        <button onclick="botReply('venue')" class="rounded-full border border-gold/40 bg-navyLight px-2.5 py-1 text-[10px] text-goldLight hover:bg-gold hover:text-navy">Venue</button>
+        <button onclick="botReply('profiles')" class="rounded-full border border-gold/40 bg-navyLight px-2.5 py-1 text-[10px] text-goldLight hover:bg-gold hover:text-navy">Profiles</button>
+        <button onclick="botReply('salami')" class="rounded-full border border-gold/40 bg-navyLight px-2.5 py-1 text-[10px] text-goldLight hover:bg-gold hover:text-navy">Salami / UPI</button>
+        <button onclick="botReply('music')" class="rounded-full border border-gold/40 bg-navyLight px-2.5 py-1 text-[10px] text-goldLight hover:bg-gold hover:text-navy">Music</button>
+      </div>
+    </div>
+
+    <button onclick="toggleChat()" class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-gold to-goldLight text-xl text-navy shadow-2xl transition hover:scale-105">
+      💬
+    </button>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="pointer-events-none fixed left-1/2 top-20 z-[150] -translate-x-1/2 -translate-y-4 rounded-full border border-gold bg-navy px-5 py-2 text-xs font-semibold text-gold opacity-0 shadow-2xl">
+    Copied!
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /* Safe localStorage wrapper with in-memory fallback */
+    const memoryStore = {};
+    function safeGet(key, fallback = null) {
+      try {
+        const val = localStorage.getItem(key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) {
+        return key in memoryStore ? memoryStore[key] : fallback;
+      }
+    }
+    function safeSet(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        memoryStore[key] = value;
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', '-translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        t.classList.add('opacity-0', '-translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    /* Personalized Guest Name (?to=GuestName) */
+    const urlParams = new URLSearchParams(window.location.search);
+    const guestNameParam = urlParams.get('to');
+    const guestName = guestNameParam ? guestNameParam.trim() : 'Honored Guest & Family';
+
+    /* Bilingual Dictionary */
+    let currentLang = 'en';
+    const i18n = {
+      en: {
+        bismillah: 'Bismillah-ir-Rahman-ir-Rahim',
+        gateSubtitle: 'Royal Wedding Invitation',
+        invitedLabel: 'Specially Invited',
+        tapToOpen: 'Tap to Open Invitation',
+        musicHint: '♪ Soft wedding instrumental starts on tap',
+        navHome: 'Home', navStory: 'Our Story', navProfiles: 'Couple Profiles',
+        navEvents: 'Events & Calendar', navGallery: 'Gallery', navGuestbook: 'Guestbook / Dua Wall',
+        navSongs: 'Song Requests', navQuiz: 'Couple Quiz Game', navTravel: 'Travel Guide',
+        navSalami: 'Salami / UPI', navWishes: 'Send Wishes & RSVP',
+        heroBlessing: 'With the blessings of Almighty & our families',
+        dear: 'Dear', areGettingMarried: 'are tying the knot',
+        countdownTitle: 'Counting Down to Nikah',
+        keepsakeSeal: 'Tap Keepsake Seal', rsvpNow: 'RSVP & Wishes',
+        meetCouple: 'Meet the Couple', brideAndGroom: 'The Groom & The Bride',
+        ourStoryTitle: 'Our Story', eventsTitle: 'Wedding Events',
+        galleryTitle: 'Photo Gallery', guestbookTitle: 'Guestbook & Dua Wall',
+        songsTitle: 'Song Requests', quizTitle: 'Couple Quiz Game',
+        travelTitle: 'Travel Guide — Bishanpur, Bihar',
+        salamiTitle: 'Salami & UPI Blessing', rsvpTitle: 'Confirm Your Attendance'
+      },
+      hi: {
+        bismillah: 'बिस्मिल्लाह-इर-रहमान-इर-रहीम',
+        gateSubtitle: 'शाही शादी का निमंत्रण',
+        invitedLabel: 'विशेष रूप से आमंत्रित',
+        tapToOpen: 'निमंत्रण खोलने के लिए टैप करें',
+        musicHint: '♪ टैप करने पर मधुर संगीत शुरू होगा',
+        navHome: 'होम', navStory: 'हमारी कहानी', navProfiles: 'दूल्हा और दुल्हन',
+        navEvents: 'कार्यक्रम व कैलेंडर', navGallery: 'गैलरी', navGuestbook: 'दुआ और शुभकामनाएँ',
+        navSongs: 'गीत अनुरोध', navQuiz: 'कपल क्विज़ गेम', navTravel: 'यात्रा गाइड',
+        navSalami: 'सलामी / UPI', navWishes: 'RSVP व शुभकामनाएँ',
+        heroBlessing: 'अल्लाह और परिवार के आशीर्वाद से',
+        dear: 'प्रिय', areGettingMarried: 'शादी के बंधन में बंध रहे हैं',
+        countdownTitle: 'निकाह की उलटी गिनती',
+        keepsakeSeal: 'यादगार मोहर टैप करें', rsvpNow: 'RSVP और शुभकामनाएँ',
+        meetCouple: 'मिलिए जोड़े से', brideAndGroom: 'दूल्हा और दुल्हन',
+        ourStoryTitle: 'हमारी कहानी', eventsTitle: 'शादी के कार्यक्रम',
+        galleryTitle: 'फ़ोटो गैलरी', guestbookTitle: 'दुआ वॉल और गेस्टबुक',
+        songsTitle: 'गीत अनुरोध', quizTitle: 'कपल क्विज़ गेम',
+        travelTitle: 'यात्रा गाइड — बिशनपुर, बिहार',
+        salamiTitle: 'सलामी और UPI आशीर्वाद', rsvpTitle: 'अपनी उपस्थिति की पुष्टि करें'
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+      });
+      showToast(currentLang === 'hi' ? 'भाषा बदली गई: हिंदी/Hinglish' : 'Language set to English');
+    }
+
+    /* Welcome Gate */
+    function openInvitationGate() {
+      document.getElementById('welcomeGate').classList.add('gate-open');
+      if (!isMusicPlaying) startMusic();
+    }
+
+    /* Menu */
+    function toggleMenu() {
+      const m = document.getElementById('overlayMenu');
+      m.classList.toggle('hidden');
+      m.classList.toggle('flex');
+    }
+    function navJump(id) {
+      closeProfile();
+      toggleMenu();
+      const target = document.getElementById(id);
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 80);
+    }
+
+    /* Full-Page Couple Profile Toggle (Direct JS, no hash routing) */
+    function openProfile(person) {
+      document.getElementById('mainInvitation').classList.add('hidden');
+      document.getElementById('profile-habib').classList.add('hidden');
+      document.getElementById('profile-afsana').classList.add('hidden');
+      const target = document.getElementById('profile-' + person);
+      if (target) {
+        target.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+    function closeProfile() {
+      document.getElementById('profile-habib').classList.add('hidden');
+      document.getElementById('profile-afsana').classList.add('hidden');
+      document.getElementById('mainInvitation').classList.remove('hidden');
+    }
+
+    /* Countdown Timer to 13 Jan 2027 */
+    function updateCountdown() {
+      const target = new Date('2027-01-13T13:30:00+05:30').getTime();
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(s).padStart(2, '0');
+    }
+
+    /* Keepsake Seal Sparkle Burst */
+    let keepsakeCount = safeGet('ha_keepsake_count', 0);
+    function triggerKeepsakeSeal(e) {
+      keepsakeCount++;
+      safeSet('ha_keepsake_count', keepsakeCount);
+      document.getElementById('keepsakeCount').textContent = keepsakeCount;
+      const x = e.clientX || window.innerWidth / 2;
+      const y = e.clientY || window.innerHeight / 2;
+      for (let i = 0; i < 24; i++) {
+        const p = document.createElement('div');
+        p.className = 'sparkle-particle';
+        const size = Math.random() * 8 + 4;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = x + 'px';
+        p.style.top = y + 'px';
+        p.style.background = i % 2 === 0 ? '#D4AF37' : '#F3D982';
+        const angle = (Math.PI * 2 * i) / 24;
+        const dist = Math.random() * 90 + 40;
+        p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        p.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1100);
+      }
+      showToast('✨ Dua & Keepsake Seal saved!');
+    }
+
+    /* Owner Edit & Lock Mode (PIN: 2027) */
+    const OWNER_PIN = '2027';
+    let isEditMode = false;
+
+    function handleEditLockClick() {
+      if (isEditMode) {
+        lockOwnerMode();
+      } else {
+        document.getElementById('pinError').classList.add('hidden');
+        document.getElementById('pinInput').value = '';
+        const modal = document.getElementById('pinModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+    function closePinModal() {
+      const modal = document.getElementById('pinModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function verifyPin() {
+      const val = document.getElementById('pinInput').value.trim();
+      if (val === OWNER_PIN) {
+        closePinModal();
+        unlockOwnerMode();
+      } else {
+        document.getElementById('pinError').classList.remove('hidden');
+      }
+    }
+    function unlockOwnerMode() {
+      isEditMode = true;
+      document.body.classList.add('edit-mode');
+      document.getElementById('editLockIcon').textContent = '🔓';
+      document.getElementById('editLockText').textContent = 'Lock';
+      document.getElementById('editModeBanner').classList.remove('hidden');
+      document.querySelectorAll('.owner-only').forEach(el => el.classList.remove('hidden'));
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        el.setAttribute('contenteditable', 'true');
+        el.oninput = () => saveEditableContent();
+      });
+      showToast('Edit Mode Unlocked');
+    }
+    function lockOwnerMode() {
+      saveEditableContent();
+      isEditMode = false;
+      document.body.classList.remove('edit-mode');
+      document.getElementById('editLockIcon').textContent = '🔒';
+      document.getElementById('editLockText').textContent = 'Edit';
+      document.getElementById('editModeBanner').classList.add('hidden');
+      document.querySelectorAll('.owner-only').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        el.removeAttribute('contenteditable');
+      });
+      showToast('Changes Saved & Locked 🔒');
+    }
+    function saveEditableContent() {
+      const data = {};
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        data[el.getAttribute('data-editable')] = el.innerHTML;
+      });
+      safeSet('ha_editable_text', data);
+    }
+    function loadEditableContent() {
+      const data = safeGet('ha_editable_text', null);
+      if (!data) return;
+      Object.keys(data).forEach(k => {
+        const el = document.querySelector(`[data-editable="${k}"]`);
+        if (el) el.innerHTML = data[k];
+      });
+    }
+
+    /* WhatsApp Guest Link Generator */
+    function openInviteGenModal() {
+      const m = document.getElementById('inviteGenModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      updateGeneratedLink();
+    }
+    function closeInviteGenModal() {
+      const m = document.getElementById('inviteGenModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function updateGeneratedLink() {
+      const name = document.getElementById('genGuestName').value.trim();
+      const base = window.location.href.split('?')[0].split('#')[0];
+      const url = name ? `${base}?to=${encodeURIComponent(name)}` : base;
+      document.getElementById('genLinkOutput').textContent = url;
+    }
+    function copyGeneratedLink() {
+      copyText(document.getElementById('genLinkOutput').textContent, 'Invite link copied!');
+    }
+    function shareGeneratedWhatsApp() {
+      const url = document.getElementById('genLinkOutput').textContent;
+      const name = document.getElementById('genGuestName').value.trim() || 'Dear Guest';
+      const msg = `Assalamu Alaikum ${name}, You are warmly invited to the wedding of Habib Sheikh & Afsana Khatun on 13 January 2027 at Bishanpur, Bihar. Open your personal invitation here: ${url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+    function openWhatsAppRSVP() {
+      const msg = `Assalamu Alaikum! This is ${guestName}. I would love to confirm my RSVP & send my best duas for Habib Sheikh & Afsana Khatun's wedding on 13 Jan 2027 at Bishanpur, Bihar!`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    /* Clipboard Helper */
+    function copyText(text, toastMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(toastMsg)).catch(() => fallbackCopy(text, toastMsg));
+      } else {
+        fallbackCopy(text, toastMsg);
+      }
+    }
+    function fallbackCopy(text, toastMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(toastMsg);
+    }
+    function copyUPI() {
+      const id = document.getElementById('upiIdText').textContent.trim();
+      copyText(id, 'UPI ID copied: ' + id);
+    }
+
+    /* Image Upload Helpers (Profile, QR, Gallery) */
+    function uploadProfilePhoto(event, person) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const src = e.target.result;
+        if (person === 'habib') {
+          document.getElementById('cardHabibImg').src = src;
+          document.getElementById('profileHabibImg').src = src;
+          safeSet('ha_img_habib', src);
+        } else {
+          document.getElementById('cardAfsanaImg').src = src;
+          document.getElementById('profileAfsanaImg').src = src;
+          safeSet('ha_img_afsana', src);
+        }
+        showToast('Portrait updated!');
+      };
+      reader.readAsDataURL(file);
+    }
+    function uploadQRImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById('qrImage').src = e.target.result;
+        safeSet('ha_qr_image', e.target.result);
+        showToast('UPI QR Code updated!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* Gallery & Lightbox */
+    const defaultGallery = [
+      { src: 'https://placehold.co/500x600/1C2541/D4AF37?text=Royal+Engagement', caption: 'Royal Beginning' },
+      { src: 'https://placehold.co/500x600/0B132B/F3D982?text=Mehndi+Glow', caption: 'Mehndi & Haldi' },
+      { src: 'https://placehold.co/500x600/1F6F78/FAF7F2?text=Nikah+Ceremony', caption: 'Nikah • 13 Jan 2027' },
+      { src: 'https://placehold.co/500x600/1C2541/D4AF37?text=Walima+Night', caption: 'Walima Celebration' }
+    ];
+    let galleryItems = safeGet('ha_gallery', defaultGallery);
+    let lightboxIndex = 0;
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = galleryItems.map((item, idx) => `
+        <button onclick="openLightbox(${idx})" class="arch-frame group overflow-hidden bg-navyLight aspect-[4/5]">
+          <img src="${item.src}" alt="${item.caption}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+        </button>
+      `).join('');
+    }
+    function uploadGalleryPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        galleryItems.unshift({ src: e.target.result, caption: 'Wedding Memory' });
+        safeSet('ha_gallery', galleryItems);
+        renderGallery();
+        showToast('Photo added to gallery!');
+      };
+      reader.readAsDataURL(file);
+    }
+    function openLightbox(idx) {
+      lightboxIndex = idx;
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightboxImg').src = galleryItems[idx].src;
+      document.getElementById('lightboxCaption').textContent = galleryItems[idx].caption;
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+    function stepLightbox(dir) {
+      lightboxIndex = (lightboxIndex + dir + galleryItems.length) % galleryItems.length;
+      openLightbox(lightboxIndex);
+    }
+
+    /* .ICS Calendar Export */
+    function downloadICS() {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//HabibAndAfsana//Wedding//EN',
+        'BEGIN:VEVENT',
+        'DTSTART:20270113T080000Z',
+        'DTEND:20270113T150000Z',
+        'SUMMARY:Nikah — Habib Sheikh & Afsana Khatun',
+        'DESCRIPTION:Join us to celebrate the wedding of Habib Sheikh & Afsana Khatun.',
+        'LOCATION:Bishanpur, Bihar',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Habib-Afsana-Wedding-13Jan2027.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Calendar (.ics) downloaded!');
+    }
+
+    /* Event Reminder */
+    function submitReminder(e) {
+      e.preventDefault();
+      const email = document.getElementById('reminderEmail').value.trim();
+      if (!email) return;
+      const list = safeGet('ha_reminders', []);
+      list.push({ email, date: new Date().toISOString() });
+      safeSet('ha_reminders', list);
+      document.getElementById('reminderEmail').value = '';
+      document.getElementById('reminderConfirm').classList.remove('hidden');
+      showToast('Event reminder saved!');
+    }
+
+    /* Guestbook / Dua Wall */
+    let guestbook = safeGet('ha_guestbook', [
+      { name: 'Family & Elders', relation: 'With Love', message: 'May Allah bless Habib & Afsana with endless happiness, harmony, and barakah. Ameen!' }
+    ]);
+    function renderGuestbook() {
+      const el = document.getElementById('guestbookList');
+      el.innerHTML = guestbook.map(item => `
+        <div class="ivory-card rounded-2xl p-4 shadow-md">
+          <div class="flex items-center justify-between">
+            <p class="font-playfair text-sm font-bold text-navy">${escapeHtml(item.name)}</p>
+            <span class="rounded-full bg-tealMuted/15 px-2.5 py-0.5 text-[10px] font-medium text-tealMuted">${escapeHtml(item.relation || 'Guest')}</span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-navy/80">${escapeHtml(item.message)}</p>
+        </div>
+      `).join('');
+    }
+    function addGuestbookEntry(e) {
+      e.preventDefault();
+      const name = document.getElementById('gbName').value.trim();
+      const relation = document.getElementById('gbRelation').value.trim();
+      const message = document.getElementById('gbMessage').value.trim();
+      if (!name || !message) return;
+      guestbook.unshift({ name, relation, message });
+      safeSet('ha_guestbook', guestbook);
+      renderGuestbook();
+      e.target.reset();
+      showToast('Dua posted to the wall!');
+    }
+
+    /* Song Requests */
+    let songs = safeGet('ha_songs', [
+      { title: 'Din Shagna Da', by: 'Afsana Family' },
+      { title: 'Tera Ban Jaunga', by: 'Friends' }
+    ]);
+    function renderSongs() {
+      document.getElementById('songList').innerHTML = songs.map(s => `
+        <li class="flex items-center justify-between rounded-xl border border-gold/20 bg-navy/60 px-4 py-2.5">
+          <span class="text-ivory/90">♪ ${escapeHtml(s.title)}</span>
+          <span class="text-[11px] text-goldLight/80">${escapeHtml(s.by || 'Guest')}</span>
+        </li>
+      `).join('');
+    }
+    function addSongRequest(e) {
+      e.preventDefault();
+      const title = document.getElementById('songTitle').value.trim();
+      const by = document.getElementById('songBy').value.trim();
+      if (!title) return;
+      songs.unshift({ title, by });
+      safeSet('ha_songs', songs);
+      renderSongs();
+      e.target.reset();
+      showToast('Song added to playlist!');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    /* Interactive Couple Quiz Game */
+    const quizData = [
+      { q: 'When is Habib & Afsana’s wedding date?', opts: ['13 January 2027', '14 February 2027', '25 December 2026'], a: 0 },
+      { q: 'What is Habib Sheikh’s profession?', opts: ['Software Engineer', 'Unisex Hairstylist', 'Chef'], a: 1 },
+      { q: 'Where is the wedding celebration taking place?', opts: ['Patna, Bihar', 'Bishanpur, Bihar', 'Kolkata, WB'], a: 1 }
+    ];
+    let qIdx = 0, qScore = 0;
+    function renderQuiz() {
+      const card = document.getElementById('quizCard');
+      if (qIdx >= quizData.length) {
+        card.innerHTML = `
+          <p class="text-3xl">🎉</p>
+          <h3 class="mt-2 font-cinzel text-xl font-bold text-gold">You scored ${qScore} / ${quizData.length}!</h3>
+          <p class="mt-1 text-xs text-ivory/75">Thank you for playing! See you at Bishanpur, Bihar on 13 Jan 2027.</p>
+          <button onclick="qIdx=0;qScore=0;renderQuiz();" class="mt-4 rounded-full bg-gold px-5 py-2 text-xs font-semibold text-navy">Play Again</button>
+        `;
+        return;
+      }
+      const item = quizData[qIdx];
+      card.innerHTML = `
+        <p class="text-[10px] uppercase tracking-widest text-goldLight">Question ${qIdx + 1} of ${quizData.length}</p>
+        <h3 class="mt-2 font-playfair text-lg font-semibold text-ivory">${item.q}</h3>
+        <div class="mt-4 flex flex-col gap-2">
+          ${item.opts.map((o, i) => `
+            <button onclick="answerQuiz(${i})" class="rounded-xl border border-gold/35 bg-navy py-2.5 text-xs text-ivory hover:border-gold hover:bg-gold/15">${o}</button>
+          `).join('')}
+        </div>
+      `;
+    }
+    function answerQuiz(i) {
+      if (i === quizData[qIdx].a) { qScore++; showToast('Correct! ✨'); }
+      else { showToast('Good try! 😊'); }
+      qIdx++;
+      renderQuiz();
+    }
+
+    /* Built-in Shaadi Music Player (Web Audio API Raag Yaman-inspired + MP3 Upload) */
+    let audioCtx = null, synthTimer = null, isMusicPlaying = false, usingCustomMP3 = false;
+    const raagNotes = [261.63, 293.66, 329.63, 369.99, 392.00, 440.00, 493.88, 523.25];
+
+    function startMusic() {
+      const btn = document.getElementById('musicFloatBtn');
+      const label = document.getElementById('musicFloatLabel');
+      const customAudio = document.getElementById('customAudio');
+
+      if (usingCustomMP3 && customAudio.src) {
+        customAudio.play().catch(() => {});
+      } else {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          if (synthTimer) clearInterval(synthTimer);
+          let step = 0;
+          synthTimer = setInterval(() => {
+            if (!audioCtx || audioCtx.state !== 'running') return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = raagNotes[(step * 2 + Math.floor(Math.random() * 2)) % raagNotes.length];
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.35);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.85);
+            step++;
+          }, 1150);
+        } catch (e) {}
+      }
+      isMusicPlaying = true;
+      btn.classList.remove('paused');
+      label.textContent = 'Pause';
+    }
+    function stopMusic() {
+      const btn = document.getElementById('musicFloatBtn');
+      const label = document.getElementById('musicFloatLabel');
+      if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+      const customAudio = document.getElementById('customAudio');
+      if (customAudio) customAudio.pause();
+      isMusicPlaying = false;
+      btn.classList.add('paused');
+      label.textContent = 'Play';
+    }
+    function toggleMusic() {
+      if (isMusicPlaying) stopMusic(); else startMusic();
+    }
+    function uploadCustomMusic(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const customAudio = document.getElementById('customAudio');
+      customAudio.src = url;
+      usingCustomMP3 = true;
+      stopMusic();
+      startMusic();
+      showToast('Custom MP3 playing!');
+    }
+
+    /* Wedding Assistant Chatbot */
+    function toggleChat() {
+      const w = document.getElementById('chatWindow');
+      w.classList.toggle('hidden');
+      w.classList.toggle('flex');
+    }
+    function botReply(topic) {
+      const replies = {
+        date: 'Wedding Date hai **13 January 2027**! Haldi/Mehndi 12 Jan ko aur Walima 14 Jan 2027 ko hai. 📅',
+        venue: 'Venue hai **Bishanpur, Bihar**. Travel Guide section mein Google Maps link bhi diya gaya hai! 📍',
+        profiles: 'Aap Habib Sheikh (Unisex Hairstylist) aur Afsana Khatun (Homemaker) ka full-page profile "Meet the Couple" section mein dekh sakte hain. 💑',
+        salami: 'Salami/UPI Details: Account Holder **MR HABIBULLA SK**, UPI ID **6289978562@slc** (One-tap copy button bhi hai!). 🎁',
+        music: 'Bottom-left corner mein floating **Play/Pause** button se aap soft wedding instrumental sun sakte hain. ♪'
+      };
+      const box = document.getElementById('chatMessages');
+      const u = document.createElement('div');
+      u.className = 'self-end rounded-2xl rounded-tr-none bg-gold px-3 py-1.5 text-navy font-medium';
+      u.textContent = topic.toUpperCase();
+      box.appendChild(u);
+
+      const b = document.createElement('div');
+      b.className = 'self-start rounded-2xl rounded-tl-none bg-navy px-3 py-2 text-ivory/90';
+      b.innerHTML = replies[topic].replace(/\*\*(.*?)\*\*/g, '<strong class="text-goldLight">$1</strong>');
+      box.appendChild(b);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    /* Initialize */
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('gateGuestName').textContent = guestName;
+      document.getElementById('heroGuestName').textContent = guestName;
+      document.getElementById('keepsakeCount').textContent = keepsakeCount;
+
+      // Load saved images
+      const hImg = safeGet('ha_img_habib');
+      if (hImg) {
+        document.getElementById('cardHabibImg').src = hImg;
+        document.getElementById('profileHabibImg').src = hImg;
+      }
+      const aImg = safeGet('ha_img_afsana');
+      if (aImg) {
+        document.getElementById('cardAfsanaImg').src = aImg;
+        document.getElementById('profileAfsanaImg').src = aImg;
+      }
+      const qrImg = safeGet('ha_qr_image');
+      if (qrImg) document.getElementById('qrImage').src = qrImg;
+
+      loadEditableContent();
+      renderGallery();
+      renderGuestbook();
+      renderSongs();
+      renderQuiz();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
